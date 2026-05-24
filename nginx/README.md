@@ -1,0 +1,3 @@
+# nginx
+
+Auto-created placeholder.

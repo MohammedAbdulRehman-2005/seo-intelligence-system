@@ -1,0 +1,9 @@
+domain,page_url,word_count,h1_count,h2_count,h3_count,image_count,table_count,link_count,faq_schema,product_schema,has_schema,meta_desc_length,content_hash,status_code,fetch_time
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet,6009,1,34,7,31,18,253,TRUE,FALSE,TRUE,345,27b76c56ce7e10834c32c6175adeaea1,200,2026-03-01T02:00:35.832371
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet/application-process?utm_source=silo&utm_medium=right_1&utm_campaign=registration,3136,1,19,13,22,17,189,FALSE,FALSE,TRUE,224,972c7c9290b4930cbb3a018ebab2a392,200,2026-03-01T02:00:38.665086
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet/syllabus?utm_source=silo&utm_medium=right_2&utm_campaign=syllabus,5554,1,20,5,22,32,186,FALSE,FALSE,TRUE,250,351df4233612cfbb719e8e3bca7370e7,200,2026-03-01T02:00:41.393398
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet/results?utm_source=silo&utm_medium=right_4&utm_campaign=results,3290,1,20,8,19,13,183,TRUE,FALSE,TRUE,318,bd200ec2ac16946c1265fd657e185fd2,200,2026-03-01T02:00:44.039157
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet/cutoff?utm_source=silo&utm_medium=right_5&utm_campaign=cutoff,9024,1,25,74,28,82,180,TRUE,FALSE,TRUE,192,fc06c5d0f535dbaf6d1a7c756f2399d4,200,2026-03-01T02:00:46.853889
+collegedunia.com,https://collegedunia.com/exams/ts-eamcet/mock-test?utm_source=silo&utm_medium=right_6&utm_campaign=mock%20test,313,1,1,2,9,0,95,FALSE,FALSE,TRUE,229,f86b188cd82499f7ce082918ea279807,200,2026-03-01T02:00:48.715185
+collegedunia.com,https://collegedunia.com/ts-eamcet-college-predictor?utm_source=silo&utm_medium=right_7&utm_campaign=college%20predictor,9309,1,11,21,14,16,560,FALSE,FALSE,TRUE,336,e8f1dab32af7982465e5c5c385d7f403,200,2026-03-01T02:00:50.588511
+collegedunia.com,https://collegedunia.com/ts-eamcet-score-accepting-colleges,5426,1,2,44,178,8,546,FALSE,FALSE,TRUE,88,094200b54ed4799907d36a8570ad50f7,200,2026-03-01T02:00:52.411430

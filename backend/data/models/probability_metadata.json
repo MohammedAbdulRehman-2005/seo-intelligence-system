@@ -1,0 +1,5 @@
+{
+    "validation_rmse": 0.066047447213639,
+    "test_rmse": 0.1498715865290415,
+    "validation_auc_roc": 0.9749300699300699
+}

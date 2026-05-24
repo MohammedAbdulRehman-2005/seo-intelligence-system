@@ -1,0 +1,118 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-seo_intelligence}
+      - POSTGRES_USER=${POSTGRES_USER:-seo_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-ADMIN}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U seo_user -d seo_intelligence" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - seo_network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - seo_network
+
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    volumes:
+      - ./backend:/app
+      - ./backend/data/models:/app/ml/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - ENVIRONMENT=development
+    networks:
+      - seo_network
+
+  celery:
+    build:
+      context: ./backend
+    env_file: .env
+    volumes:
+      - ./backend:/app
+      - ./backend/data/models:/app/ml/models
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # NOTE: if ml_tasks.py is at app/tasks/ml_tasks.py use: app.tasks.ml_tasks
+    #       if ml_tasks.py is at app/ml_tasks.py use: app.ml_tasks
+    command: celery -A app.tasks.ml_tasks worker --loglevel=info --concurrency=2
+    restart: unless-stopped
+    networks:
+      - seo_network
+
+  celery-beat:
+    build:
+      context: ./backend
+    env_file: .env
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: celery -A app.tasks.ml_tasks beat --loglevel=info
+    restart: unless-stopped
+    networks:
+      - seo_network
+
+  flower:
+    build:
+      context: ./backend
+    env_file: .env
+    ports:
+      - "5555:5555"
+    depends_on:
+      redis:
+        condition: service_started
+    command: celery -A app.tasks.ml_tasks flower --port=5555
+    restart: unless-stopped
+    networks:
+      - seo_network
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend/src:/app/src
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - seo_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+
+networks:
+  seo_network:

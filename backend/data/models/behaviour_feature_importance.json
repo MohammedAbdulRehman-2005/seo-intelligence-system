@@ -1,0 +1,64 @@
+{
+    "top_15_features": [
+        {
+            "feature": "wc_delta",
+            "importance": 0.1444825020958459
+        },
+        {
+            "feature": "table_delta",
+            "importance": 0.10932753702594665
+        },
+        {
+            "feature": "month",
+            "importance": 0.10783935491288778
+        },
+        {
+            "feature": "link_delta",
+            "importance": 0.10414980734208212
+        },
+        {
+            "feature": "h2_delta",
+            "importance": 0.07394840811215954
+        },
+        {
+            "feature": "months_to_may",
+            "importance": 0.07177231507722158
+        },
+        {
+            "feature": "delta_table_pct",
+            "importance": 0.052149717019994594
+        },
+        {
+            "feature": "quarter",
+            "importance": 0.051539880073552695
+        },
+        {
+            "feature": "ts_trend",
+            "importance": 0.05051902455078805
+        },
+        {
+            "feature": "combined_trend",
+            "importance": 0.05040524347513024
+        },
+        {
+            "feature": "delta_link_pct",
+            "importance": 0.04209401929503304
+        },
+        {
+            "feature": "months_to_july",
+            "importance": 0.04087476277346877
+        },
+        {
+            "feature": "delta_wc_pct",
+            "importance": 0.04086534546353769
+        },
+        {
+            "feature": "h3_delta",
+            "importance": 0.02053348997244359
+        },
+        {
+            "feature": "trend_above_march_trigger",
+            "importance": 0.018034533444598832
+        }
+    ]
+}

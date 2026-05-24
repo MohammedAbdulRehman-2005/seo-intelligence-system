@@ -1,0 +1,122 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-seo_intelligence}
+      - POSTGRES_USER=${POSTGRES_USER:-seo_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-seo_pass_123}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U seo_user -d seo_intelligence" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - seo_network
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - seo_network
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    volumes:
+      - ml_models:/app/ml/models
+    # NO Source Volume Mounts for backend — explicitly executing copied baked production arrays!
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    environment:
+      - ENVIRONMENT=production
+    networks:
+      - seo_network
+    restart: always
+
+  celery:
+    build:
+      context: ./backend
+    env_file: .env
+    volumes:
+      - ml_models:/app/ml/models
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: celery -A app.tasks.ml_tasks worker --loglevel=warning --concurrency=4
+    networks:
+      - seo_network
+    restart: always
+
+  celery-beat:
+    build:
+      context: ./backend
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_started
+    command: celery -A app.tasks.ml_tasks beat --loglevel=warning
+    networks:
+      - seo_network
+    restart: always
+
+  flower:
+    build:
+      context: ./backend
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_started
+    command: celery -A app.tasks.ml_tasks flower --port=5555
+    networks:
+      - seo_network
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    # NO Source Volume Mounts for frontend
+    environment:
+      - VITE_API_URL=/api/v1
+    depends_on:
+      - backend
+    networks:
+      - seo_network
+    restart: always
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - seo_network
+    restart: always
+
+volumes:
+  postgres_data:
+  redis_data:
+  ml_models:
+
+
+networks:
+  seo_network:

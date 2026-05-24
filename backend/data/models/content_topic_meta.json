@@ -1,0 +1,21 @@
+{
+  "domain_classes": [
+    "careers360.com",
+    "collegedunia.com",
+    "sakshi.com",
+    "shiksha.com",
+    "testbook.com"
+  ],
+  "page_type_classes": [
+    "admit_card",
+    "college_predictor",
+    "counselling",
+    "cutoff",
+    "general",
+    "mock_test",
+    "notification",
+    "result",
+    "syllabus"
+  ],
+  "accuracy": 0.0928
+}

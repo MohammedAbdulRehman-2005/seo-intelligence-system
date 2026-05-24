@@ -1,0 +1,11 @@
+{
+    "winning_model": "ridge",
+    "spearman_correlation": 0.9678766564435416,
+    "ndcg_at_5": 0.9978494382018105,
+    "precision_at_3": 1.0,
+    "ridge_coefs": {
+        "july_blind_spot": 0.20507801414157603,
+        "june_silence": 0.14007088482438032,
+        "predictability": -1.231363309756046
+    }
+}
